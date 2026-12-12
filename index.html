@@ -39,11 +39,21 @@ h2{font-size:18px;margin:0;font-weight:900}
 .cnt{font-size:14px;color:var(--mut)}.cnt b{color:var(--ink);font-size:17px}
 .hint{font-size:13px;color:var(--mut);margin:0 0 12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.nc{position:relative;min-height:62px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;font-weight:700;font-size:15px;padding:8px 4px 6px;text-align:center;display:grid;gap:3px;justify-items:center;transition:transform .12s}
-.nc:active{transform:scale(.96)}
-.nc.off{background:var(--off);color:var(--mut);border-style:dashed}
-.nc.off .nm{text-decoration:line-through}.nc.off .lv{filter:grayscale(1);opacity:.6}
-.nc.off::after{content:"";position:absolute;top:-6px;right:12px;width:24px;height:11px;border-radius:6px;background:var(--acc);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.nc{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;transition:transform .12s}
+.nc:active{transform:scale(.97)}
+.ncb{width:100%;min-height:62px;display:grid;gap:3px;justify-items:center;align-content:center;padding:22px 6px 12px;font-weight:700;font-size:15px;border-radius:14px}
+.nc .nm{line-height:1.25}
+.nc.s-off,.nc.s-left{background:var(--off);color:var(--mut);border-style:dashed}
+.nc.s-off .nm,.nc.s-left .nm{text-decoration:line-through}.nc.s-off .lv,.nc.s-left .lv{filter:grayscale(1);opacity:.6}
+.nc.s-off::after{content:"";position:absolute;top:-6px;right:30px;width:24px;height:11px;border-radius:6px;background:var(--acc);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.nc.s-wait{border:2px dashed var(--acc);background:light-dark(#fffaf0,#2a2618)}
+.badge{position:absolute;top:5px;left:6px;font-size:10px;font-weight:900;background:var(--acc);color:#14222c;border-radius:6px;padding:1px 5px}
+.nc.s-left .badge{background:#9aa8b2;color:#fff}
+.more{position:absolute;top:0;right:0;width:44px;height:28px;border-radius:0 14px 0 10px;color:var(--mut);font-weight:900;font-size:16px;line-height:1}
+.more:active{background:var(--soft)}
+.pm{font-style:normal;font-size:11px;margin-right:2px;vertical-align:1px}.pm.up{color:#e0702a}.pm.dn{color:#4aabe0}
+.nc.tm-r{box-shadow:inset 4px 0 0 #ef5b5b}.nc.tm-b{box-shadow:inset 4px 0 0 #2b7fe0}
+.lv b{font-family:Fredoka,sans-serif;font-weight:700;margin-left:1px}
 .lv{display:inline-block;font-size:11px;font-weight:900;line-height:1;padding:3px 7px;border-radius:999px;background:var(--c);color:var(--t,#fff);white-space:nowrap}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin:14px 0 10px}
 .seg button{border-radius:12px;min-height:54px;font-weight:900;font-size:15px;color:var(--mut);display:grid;place-content:center;line-height:1.25;padding:4px}
@@ -100,6 +110,65 @@ nav button svg{width:22px;height:22px}
 nav button.on{background:var(--soft);color:var(--deep)}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--deep);font-weight:900;font-size:14px}
+input[type=search]{min-height:46px;font-size:16px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;flex:1 1 140px}
+.mini{display:flex;background:var(--soft);border-radius:12px;padding:3px;gap:2px}
+.mini button{min-height:40px;padding:0 6px;border-radius:9px;font-size:13px;font-weight:900;color:var(--mut);flex:1 1 0;white-space:nowrap}
+.mini button.on{background:var(--card);color:var(--deep);box-shadow:0 2px 6px rgba(20,100,160,.15)}
+.opt{display:flex;align-items:center;gap:8px;margin:0 0 6px}.opt>span{font-size:14px;font-weight:900;color:var(--mut);flex:none}.opt .mini{flex:1}
+.nc.g-m::before,.nc.g-f::before{content:"";position:absolute;left:9px;bottom:9px;width:8px;height:8px;border-radius:50%;background:#2b9be0}
+.nc.g-f::before{background:#f07aa0}
+.pc{position:absolute;right:5px;bottom:5px;min-width:19px;height:19px;border-radius:10px;background:var(--acc);color:#14222c;font-size:11px;font-weight:900;line-height:19px;padding:0 5px}
+.li.wrap{flex-wrap:wrap}.ctrls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gs{flex:0 1 84px;min-height:44px;font-size:15px;padding:0 6px}
+.stage{position:fixed;inset:0;z-index:20;background:linear-gradient(150deg,#7fd3f7,#2b9be0 50%,#135f9a);color:#fff;overflow:auto;padding:max(18px,env(safe-area-inset-top)) 16px 24px}
+.st-in{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.st-h{text-align:center}.st-h span{font:600 18px Fredoka,sans-serif;opacity:.9}.st-h h2{font-size:clamp(34px,10vw,60px);line-height:1.1;margin:2px 0 0;text-shadow:0 2px 8px rgba(0,50,90,.3)}
+.st-courts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.st-c{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.5);border-radius:22px;padding:12px 14px}
+.st-n{font-weight:900;font-size:16px;opacity:.9;margin-bottom:6px}
+.st-m{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.st-p{background:#fff;color:#14222c;border-radius:16px;padding:10px 6px;text-align:center;font-weight:900;font-size:clamp(20px,5.6vw,32px);line-height:1.35}
+.st-vs{font:700 clamp(18px,5vw,28px) Fredoka,sans-serif;color:var(--acc);text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.st-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:clamp(16px,4.4vw,22px);font-weight:700}
+.st-r b{opacity:.9}.st-r span{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 14px}
+.st-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.st-btns button{min-height:50px;padding:0 22px;border-radius:14px;font-weight:900;background:rgba(255,255,255,.22);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.st-btns #stClose{background:#fff;color:var(--sky)}
+.waitbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:light-dark(#fff6dc,#2a2618);border-radius:14px;padding:10px;margin:8px 0}
+.waitbox>b{font-size:14px;width:100%}
+.chip.arr{background:var(--card);color:var(--ink);border:1.5px solid var(--acc)}.chip.arr span{color:#c58a00;font-size:12px;margin-left:4px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin:14px 0 10px}
+.modes button{border-radius:12px;min-height:56px;font-weight:900;font-size:14px;color:var(--mut);display:grid;place-content:center;line-height:1.25;padding:4px 2px}
+.modes button small{font-size:10.5px;font-weight:700}
+.modes button.on{background:var(--card);color:var(--deep);box-shadow:0 2px 8px rgba(20,100,160,.15)}
+.mx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;margin:-2px 0 10px;color:var(--mut)}
+em.tr,em.tb{font-style:normal;font-size:11px;font-weight:900;color:#fff;border-radius:6px;padding:1px 6px;margin-right:3px}
+em.tr{background:#ef5b5b}em.tb{background:#2b7fe0}
+.pl.tm-r{box-shadow:inset 0 -4px 0 #ef5b5b}.pl.tm-b{box-shadow:inset 0 -4px 0 #2b7fe0}
+.score{font:700 18px Fredoka,"Zen Maru Gothic",sans-serif}
+.round i{font-style:normal;font-size:11px;font-weight:700;color:var(--mut);margin-left:6px}
+.rl{padding:2px 0}
+.wbs{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.wb{min-height:32px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:900;border:1.5px solid var(--line);color:var(--mut)}
+.wb.r.on{background:#ef5b5b;border-color:#ef5b5b;color:#fff}.wb.b.on{background:#2b7fe0;border-color:#2b7fe0;color:#fff}
+.warn .hi{background:#fff3c4}
+.ps{flex:0 1 112px;min-height:44px;font-size:15px;padding:0 6px}
+.sheet-bg{position:fixed;inset:0;z-index:15;background:rgba(10,30,45,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2);animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sh-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.sh-h b{font-size:20px}.sh-h .cnt{margin-left:auto}
+.lbl{font-size:13px;font-weight:900;color:var(--mut);margin:12px 0 6px}
+.g4,.g3{display:grid;gap:6px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4 button,.g3 button{min-height:50px;border-radius:12px;background:var(--soft);font-weight:900;font-size:14px;color:var(--deep)}
+.g4 button.on,.g3 button.on{background:linear-gradient(150deg,var(--sky2),var(--sky));color:#fff}
+.st-p.tr{box-shadow:inset 0 6px 0 #ef5b5b}.st-p.tb{box-shadow:inset 0 6px 0 #2b7fe0}
+.st-p i{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.rn{display:inline-block}.rn.spin{opacity:.55;filter:blur(.4px)}
+.rn.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1.35);color:#e0702a}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sheet,.rn.pop{animation:none}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -115,103 +184,228 @@ nav button.on{background:var(--soft);color:var(--deep)}
 <section id="v-ng" hidden></section>
 <section id="v-hist" hidden></section>
 </main>
+<div class="sheet-bg" id="sheet" hidden></div>
+<div class="stage" id="stage" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 <nav id="nav">
 <button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/></svg>今日</button>
 <button data-v="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6-.3 4.8 1.2 5.5 4.4"/></svg>メンバー</button>
-<button data-v="ng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>NG設定</button>
+<button data-v="ng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>ペア設定</button>
 <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5M12 7.5V12l3 2"/></svg>履歴</button>
 </nav>
-<script id="state" type="application/json" data-keep>{"rev":1,"lvScale":7,"mode":"sum","courts":3,"ngPass":null,"members":[{"id":"m1","name":"佐藤 健太","lv":7},{"id":"m2","name":"鈴木 美咲","lv":2},{"id":"m3","name":"高橋 翔","lv":5},{"id":"m4","name":"田中 優子","lv":4},{"id":"m5","name":"伊藤 大輔","lv":6},{"id":"m6","name":"渡辺 さくら","lv":1},{"id":"m7","name":"山本 拓也","lv":5},{"id":"m8","name":"中村 由美","lv":3},{"id":"m9","name":"小林 誠","lv":4},{"id":"m10","name":"加藤 真理","lv":1},{"id":"m11","name":"吉田 亮","lv":6},{"id":"m12","name":"山田 恵","lv":2},{"id":"m13","name":"佐々木 隼人","lv":5},{"id":"m14","name":"山口 彩","lv":1},{"id":"m15","name":"松本 健","lv":4},{"id":"m16","name":"井上 奈々","lv":3},{"id":"m17","name":"木村 陽介","lv":2},{"id":"m18","name":"林 千尋","lv":5}],"ng":[{"a":"m1","b":"m5","lv":2},{"a":"m3","b":"m8","lv":2},{"a":"m10","b":"m14","lv":1},{"a":"m6","b":"m12","lv":1}],"history":[{"id":"h1","date":"2026-11-21","courts":[["m1","m2","m3","m4"],["m6","m7","m9","m10"],["m11","m13","m15","m16"]],"rest":["m5","m8","m12","m14"]},{"id":"h2","date":"2026-11-21","courts":[["m5","m12","m2","m9"],["m8","m14","m6","m13"],["m1","m10","m4","m16"]],"rest":["m3","m7","m11","m15"]}]}</script>
+<script id="state" type="application/json" data-keep>{"rev":1,"lvScale":7,"mode":"sum","courts":3,"ngPass":null,"members":[{"id":"m1","name":"佐藤 健太","lv":7,"g":"m","pace":"n"},{"id":"m2","name":"鈴木 美咲","lv":2,"g":"f","pace":"n"},{"id":"m3","name":"高橋 翔","lv":5,"g":"m","pace":"more"},{"id":"m4","name":"田中 優子","lv":4,"g":"f","pace":"n"},{"id":"m5","name":"伊藤 大輔","lv":6,"g":"m","pace":"n"},{"id":"m6","name":"渡辺 さくら","lv":1,"g":"f","pace":"n"},{"id":"m7","name":"山本 拓也","lv":5,"g":"m","pace":"n"},{"id":"m8","name":"中村 由美","lv":3,"g":"f","pace":"n"},{"id":"m9","name":"小林 誠","lv":4,"g":"m","pace":"n"},{"id":"m10","name":"加藤 真理","lv":1,"g":"f","pace":"less"},{"id":"m11","name":"吉田 亮","lv":6,"g":"m","pace":"more"},{"id":"m12","name":"山田 恵","lv":2,"g":"f","pace":"n"},{"id":"m13","name":"佐々木 隼人","lv":5,"g":"m","pace":"n"},{"id":"m14","name":"山口 彩","lv":1,"g":"m","pace":"less"},{"id":"m15","name":"松本 健","lv":4,"g":"f","pace":"n"},{"id":"m16","name":"井上 奈々","lv":3,"g":"f","pace":"n"},{"id":"m17","name":"木村 陽介","lv":2,"g":"m","pace":"n"},{"id":"m18","name":"林 千尋","lv":5,"g":"f","pace":"n"}],"ng":[{"a":"m1","b":"m5","lv":2},{"a":"m3","b":"m8","lv":2},{"a":"m10","b":"m14","lv":1},{"a":"m6","b":"m12","lv":1}],"history":[{"id":"h1","date":"2026-11-21","courts":[["m1","m2","m3","m4"],["m6","m7","m9","m10"],["m11","m13","m15","m16"]],"rest":["m5","m8","m12","m14"]},{"id":"h2","date":"2026-11-21","courts":[["m5","m12","m2","m9"],["m8","m14","m6","m13"],["m1","m10","m4","m16"]],"rest":["m3","m7","m11","m15"]}],"like":[{"a":"m6","b":"m1"}],"gmode":"balance"}</script>
 <script data-keep>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LV=['','初心者','初級','下級','中級','上級','エース','殿堂入り'];
 const LVC=['','#a9dcf3','#79c4ec','#4aabe0','#2389cf','#1765a3','#f08a3c','linear-gradient(135deg,#f7d34f,#d79a10)'];
-const lvChip=l=>`<span class="lv" style="--c:${LVC[l]};${l<=2?'--t:#14404f':''}">${LV[l]}</span>`;
-const lvOpts=sel=>[7,6,5,4,3,2,1].map(n=>`<option value="${n}"${n===sel?' selected':''}>${LV[n]}</option>`).join('');
+const lvChip=l=>`<span class="lv" style="--c:${LVC[l]};${l<=2?'--t:#14404f':''}">${LV[l]} <b>${l}</b></span>`;
+const lvOpts=sel=>[7,6,5,4,3,2,1].map(n=>`<option value="${n}"${n===sel?' selected':''}>${n} ${LV[n]}</option>`).join('');
+const gOpts=sel=>[['','性別'],['m','男性'],['f','女性']].map(([k,t])=>`<option value="${k}"${k===sel?' selected':''}>${t}</option>`).join('');
+const PACE={more:'多め',n:'ふつう',less:'少なめ'};
+const pOpts=sel=>Object.entries(PACE).map(([k,t])=>`<option value="${k}"${k===sel?' selected':''}>試合${t}</option>`).join('');
+const MODES=[['sum','合計レベル','強い人＋弱い人'],['same','同レベル','近い強さで対戦'],['new','初対面優先','まだ組んでない人と'],['gacha','ガチャ','NG以外ランダム'],['team','チーム対抗','赤 vs 青'],['fixed','固定ペア','ペアはそのまま']];
+const MN=Object.fromEntries(MODES.map(m=>[m[0],m[1]]));
+const ST={in:'参加',wait:'到着待ち',off:'休み',left:'早退'};
 const d0=new Date();
 const today=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,'0')}-${String(d0.getDate()).padStart(2,'0')}`;
 function migrate(d){
   if(!d.lvScale){const map={1:1,2:2,3:4,4:5,5:6};d.members.forEach(m=>m.lv=map[m.lv]||4);d.lvScale=7}
-  d.members.forEach(m=>{if(!(m.lv>=1&&m.lv<=7))m.lv=4});
-  if(d.mode!=='same')d.mode='sum';
+  d.members.forEach(m=>{if(!(m.lv>=1&&m.lv<=7))m.lv=4;if(m.g!=='m'&&m.g!=='f')m.g='';if(!PACE[m.pace])m.pace='n'});
+  if(!MN[d.mode])d.mode='sum';
   if(!d.courts)d.courts=2;
   if(typeof d.ngPass!=='string')d.ngPass=null;
+  if(!Array.isArray(d.like))d.like=[];
+  if(!['off','balance','mixed'].includes(d.gmode))d.gmode='balance';
   return d;
 }
 let S=JSON.parse($('#state').textContent);
 try{const ls=JSON.parse(localStorage.getItem('bdm-state')||'null');if(ls&&Array.isArray(ls.members))S=ls}catch(e){}
 S=migrate(S);
-let L={absent:[],draft:null,day:today};
-try{const ll=JSON.parse(localStorage.getItem('bdm-local')||'null');if(ll){L=ll;if(L.day!==today){L.draft=null;L.day=today}}}catch(e){}
-let sel=null,view='today',lookup='',armed='',unlocked=false,lockMsg='';
-const nm=id=>(S.members.find(m=>m.id===id)||{name:'（削除済み）'}).name;
+let L={};
+try{L=JSON.parse(localStorage.getItem('bdm-local')||'null')||{}}catch(e){}
+function fixL(){
+  if(Array.isArray(L.absent)){L.st=L.st||{};L.absent.forEach(id=>L.st[id]='off');delete L.absent}
+  L.st=L.st||{};L.arr=L.arr||{};L.pace=L.pace||{};L.team=L.team||{};L.fixed=L.fixed||[];
+  if(L.day!==today){L.day=today;L.draft=null;L.arr={};L.pace={};L.team={};L.fixed=[];
+    for(const k in L.st)if(L.st[k]!=='off')delete L.st[k]}
+}
+fixL();
+let sel=null,view='today',lookup='',armed='',unlocked=false,lockMsg='',stage=null,q='',filt='all',sheetId=null;
+const mem=id=>S.members.find(m=>m.id===id);
+const nm=id=>(mem(id)||{name:'（削除済み）'}).name;
 const sn=id=>nm(id).split(' ')[0];
-const lvOf=id=>(S.members.find(m=>m.id===id)||{lv:4}).lv;
+const lvOf=id=>(mem(id)||{lv:4}).lv;
+const gOf=id=>(mem(id)||{g:''}).g;
+const paceOf=id=>L.pace[id]||(mem(id)||{pace:'n'}).pace||'n';
+const stOf=id=>L.st[id]||'in';
 const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
 const ngLv=(a,b)=>{for(const n of S.ng)if(key(n.a,n.b)===key(a,b))return n.lv;return 0};
+const isLike=(a,b)=>S.like.some(n=>key(n.a,n.b)===key(a,b));
 const fmt=d=>{const [y,m,dd]=d.split('-');return `${+m}月${+dd}日`};
+const todayR=()=>S.history.filter(h=>h.date===today);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function saveLocal(){try{localStorage.setItem('bdm-state',JSON.stringify(S));localStorage.setItem('bdm-local',JSON.stringify(L))}catch(e){}}
 function save(){S.rev=(S.rev||0)+1;saveLocal()}
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1800)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2000)}
 async function hash(pw){
   try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cf-ng:'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   catch(e){let h=7;for(const ch of 'cf-ng:'+pw)h=(h*31+ch.charCodeAt(0))|0;return 'x'+h}
 }
-const activeIds=()=>S.members.filter(m=>!L.absent.includes(m.id)).map(m=>m.id);
+function plays(){const c={};todayR().forEach(h=>h.courts.forEach(ct=>ct.forEach(id=>c[id]=(c[id]||0)+1)));return c}
+const activeIds=()=>S.members.filter(m=>stOf(m.id)==='in').map(m=>m.id);
+function setSt(id,s){
+  const prev=stOf(id);if(prev===s)return;
+  if(s==='in'){delete L.st[id];const R=todayR().length;if(R>0&&(prev==='wait'||!plays()[id]))L.arr[id]=R}
+  else L.st[id]=s;
+  L.draft=null;saveLocal();
+}
+/* 過去の組み合わせ */
 function weights(){
-  const P={},O={};
+  const P={},O={},T={},E={};
   const past=[...new Set(S.history.map(h=>h.date).filter(d=>d!==today))].sort().reverse();
   const w=d=>d===today?100:[40,20,10][past.indexOf(d)]||0;
-  for(const h of S.history){const x=w(h.date);if(!x)continue;
-    for(const [a,b,c,d] of h.courts){P[key(a,b)]=(P[key(a,b)]||0)+x;P[key(c,d)]=(P[key(c,d)]||0)+x;
+  for(const h of S.history){const x=w(h.date);
+    for(const [a,b,c,d] of h.courts){E[key(a,b)]=(E[key(a,b)]||0)+1;E[key(c,d)]=(E[key(c,d)]||0)+1;
+      if(!x)continue;
+      if(h.date===today){T[key(a,b)]=1;T[key(c,d)]=1}
+      P[key(a,b)]=(P[key(a,b)]||0)+x;P[key(c,d)]=(P[key(c,d)]||0)+x;
       for(const [p,q] of [[a,c],[a,d],[b,c],[b,d]])O[key(p,q)]=(O[key(p,q)]||0)+x}}
-  return {P,O};
+  return {P,O,T,E};
+}
+/* 休憩の優先度（大きいほど休憩に回す）：出場ペース・連続試合・連続休憩を考慮 */
+function restScores(act,slots){
+  const tr=todayR(),R=tr.length,pc=plays(),fair=Math.min(1,slots/Math.max(1,act.length)),sc={};
+  for(const id of act){
+    const a0=Math.min(L.arr[id]||0,R),elig=R-a0,p=paceOf(id);
+    const tg=p==='more'?Math.min(1,fair*1.35):p==='less'?fair*.6:fair;
+    let sp=0,sr=0;
+    for(let k=R-1;k>=a0;k--){if(tr[k].courts.some(c=>c.includes(id)))sp++;else break}
+    for(let k=R-1;k>=a0;k--){if(tr[k].rest.includes(id))sr++;else break}
+    let s=((pc[id]||0)-elig*tg)*10;
+    const lim=p==='more'?3:p==='less'?1:2;
+    s+=sp>=lim?60+sp*15:sp*4;
+    if(sr)s-=(p==='less'?12:50)*sr;
+    if(p==='more')s-=8;if(p==='less')s+=16;
+    sc[id]=s+Math.random()*3;
+  }
+  return sc;
 }
 function cost(arr,W,mean){
-  let s=0;
+  const md=S.mode;let s=0;
   for(let i=0;i<arr.length;i+=4){const [a,b,c,d]=arr.slice(i,i+4);
-    for(const [p,q] of [[a,b],[c,d]]){const n=ngLv(p,q);s+=(n===2?100000:n===1?5000:0)+(W.P[key(p,q)]||0)}
-    for(const [p,q] of [[a,c],[a,d],[b,c],[b,d]]){const n=ngLv(p,q);s+=(n===2?30000:n===1?60:0)+(W.O[key(p,q)]||0)*.25}
+    for(const [p,q] of [[a,b],[c,d]]){const k=key(p,q),n=ngLv(p,q);s+=n===2?100000:n===1?5000:0;
+      if(md==='gacha')s+=W.T[k]?300:0;
+      else if(md!=='fixed'){s+=W.P[k]||0;if(md==='new')s+=(W.E[k]||0)*150;if(isLike(p,q)&&!W.T[k])s-=260}}
+    for(const [p,q] of [[a,c],[a,d],[b,c],[b,d]]){const n=ngLv(p,q);s+=(n===2?30000:n===1?60:0)+(W.O[key(p,q)]||0)*(md==='fixed'?.6:.25)}
     const la=lvOf(a),lb=lvOf(b),lc=lvOf(c),ld=lvOf(d),A=la+lb,B=lc+ld;
-    if(S.mode==='same'){const mx=Math.max(la,lb,lc,ld),mn=Math.min(la,lb,lc,ld);s+=(mx-mn)**2*80+Math.abs(A-B)*120}
-    else s+=((A-2*mean)**2+(B-2*mean)**2)*40+Math.abs(A-B)*150;
+    if(md==='same'){const mx=Math.max(la,lb,lc,ld),mn=Math.min(la,lb,lc,ld);s+=(mx-mn)**2*80+Math.abs(A-B)*120}
+    else if(md==='sum'||md==='fixed')s+=((A-2*mean)**2+(B-2*mean)**2)*40+Math.abs(A-B)*150;
+    else if(md==='new')s+=((A-2*mean)**2+(B-2*mean)**2)*10+Math.abs(A-B)*80;
+    else if(md==='team')s+=Math.abs(A-B)*120;
+    if(S.gmode!=='off'&&md!=='team'){const ga=gOf(a),gb=gOf(b),gc=gOf(c),gd=gOf(d);
+      if(ga&&gb&&gc&&gd){const pa=ga===gb?ga:'x',pb=gc===gd?gc:'x';
+        if(S.gmode==='mixed')s+=(pa!=='x'?250:0)+(pb!=='x'?250:0);
+        else if(pa!=='x'&&pb!=='x'&&pa!==pb)s+=400;
+        else if((pa==='x')!==(pb==='x'))s+=60}}
   }
   return s;
 }
-function generate(){
-  const act=activeIds();
-  const nc=Math.min(S.courts,Math.floor(act.length/4));
-  if(nc<1){toast('参加者が4人以上必要です');return}
-  const tr=S.history.filter(h=>h.date===today);
-  const rc={};tr.forEach(h=>h.rest.forEach(id=>rc[id]=(rc[id]||0)+1));
-  const last=tr.length?tr[tr.length-1].rest:[];
-  const order=act.map(id=>({id,k:(rc[id]||0)*10+(last.includes(id)?5:0)+Math.random()})).sort((a,b)=>a.k-b.k).map(o=>o.id);
-  const nr=act.length-nc*4,rest=order.slice(0,nr),play=order.slice(nr);
-  const mean=play.reduce((t,id)=>t+lvOf(id),0)/play.length;
-  const W=weights();let best=null,bc=Infinity;
+function optimize(init,groups,W,mean){
+  let best=init.slice(),bc=Infinity;
   for(let r=0;r<300;r++){
-    const a=play.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+    const a=init.slice();
+    for(const g of groups){const v=shuffle(g.map(i=>a[i]));g.forEach((i,j)=>a[i]=v[j])}
     let c=cost(a,W,mean);
-    for(let k=0;k<90;k++){const i=Math.floor(Math.random()*a.length),j=Math.floor(Math.random()*a.length);if(i===j)continue;
+    for(let k=0;k<90;k++){const g=groups[Math.floor(Math.random()*groups.length)];if(g.length<2)continue;
+      const i=g[Math.floor(Math.random()*g.length)],j=g[Math.floor(Math.random()*g.length)];if(i===j)continue;
       [a[i],a[j]]=[a[j],a[i]];const c2=cost(a,W,mean);if(c2<=c)c=c2;else[a[i],a[j]]=[a[j],a[i]]}
     if(c<bc){bc=c;best=a.slice()}
   }
-  const courts=[];for(let i=0;i<best.length;i+=4)courts.push(best.slice(i,i+4));
-  L.draft={courts,rest};sel=null;saveLocal();render();
+  return best;
+}
+function ensureTeams(act){
+  const has=Object.keys(L.team).length>0,un=act.filter(id=>!L.team[id]);
+  if(!un.length)return;
+  if(!has){un.sort((a,b)=>lvOf(b)-lvOf(a)||(gOf(a)<gOf(b)?-1:1));un.forEach((id,i)=>L.team[id]=(i%4===0||i%4===3)?'r':'b');return}
+  for(const id of un){const r=act.filter(x=>L.team[x]==='r'),b=act.filter(x=>L.team[x]==='b'),sum=x=>x.reduce((t,y)=>t+lvOf(y),0);
+    L.team[id]=r.length<b.length?'r':b.length<r.length?'b':(sum(r)<=sum(b)?'r':'b')}
+}
+function pairUp(ids,W,mean){
+  let best=[],bc=Infinity;
+  for(let r=0;r<300;r++){const a=shuffle(ids.slice());let c=0;
+    for(let i=0;i+1<a.length;i+=2){const p=a[i],q=a[i+1],n=ngLv(p,q);c+=n===2?100000:n===1?5000:0;if(isLike(p,q))c-=260;c+=W.P[key(p,q)]||0;
+      c+=(lvOf(p)+lvOf(q)-2*mean)**2*40;if(S.gmode==='mixed'&&gOf(p)&&gOf(p)===gOf(q))c+=250}
+    if(c<bc){bc=c;best=a}}
+  const out=[];for(let i=0;i+1<best.length;i+=2)out.push([best[i],best[i+1]]);return out;
+}
+function generate(){
+  const act=activeIds(),W=weights();
+  if(act.length<4){toast('参加者が4人以上必要です');return}
+  const mean=act.reduce((t,id)=>t+lvOf(id),0)/act.length;
+  let courts=[],rest=[];
+  if(S.mode==='fixed'){
+    const sc=restScores(act,Math.min(S.courts*4,act.length-act.length%2));
+    let units=[],un=[];
+    for(const u of L.fixed){const q=u.filter(id=>act.includes(id));if(q.length>=2)units.push(q);else un.push(...q)}
+    const inU=new Set(units.flat());act.forEach(id=>{if(!inU.has(id)&&!un.includes(id))un.push(id)});
+    let trios=units.filter(u=>u.length===3);
+    while(trios.length>1)un.push(trios.pop().pop());
+    trios=units.filter(u=>u.length===3);
+    if(act.length%2===0&&trios.length)un.push(trios[0].pop());
+    let single=null;
+    if(un.length%2){un.sort((a,b)=>sc[b]-sc[a]);single=un.shift()}
+    units=units.concat(pairUp(un,W,mean));
+    if(single){const lv=u=>u.reduce((t,x)=>t+lvOf(x),0);
+      const cand=units.filter(u=>u.length===2&&!u.some(x=>ngLv(x,single))).sort((x,y)=>lv(x)-lv(y));
+      if(cand[0])cand[0].push(single);else units.push([single])}
+    L.fixed=units;
+    const two=u=>u.length<=2?u:u.slice().sort((a,b)=>sc[a]-sc[b]).slice(0,2);
+    const usc=u=>u.length<2?1e9:two(u).reduce((t,x)=>t+sc[x],0);
+    const playable=units.filter(u=>u.length>=2);
+    const nc=Math.min(S.courts,Math.floor(playable.length/2));if(nc<1){toast('ペアが2組以上必要です');return}
+    const ord=units.slice().sort((x,y)=>usc(x)-usc(y));
+    const playU=ord.slice(0,nc*2),playP=playU.map(two);
+    rest=act.filter(id=>!playP.flat().includes(id));
+    let best=null,bc=Infinity;
+    for(let r=0;r<300;r++){const a=shuffle(playP.slice());let f=a.flat(),c=cost(f,W,mean);
+      for(let k=0;k<40;k++){const i=Math.floor(Math.random()*a.length),j=Math.floor(Math.random()*a.length);if(i===j)continue;
+        [a[i],a[j]]=[a[j],a[i]];const f2=a.flat(),c2=cost(f2,W,mean);if(c2<=c){c=c2;f=f2}else[a[i],a[j]]=[a[j],a[i]]}
+      if(c<bc){bc=c;best=f}}
+    for(let i=0;i<best.length;i+=4)courts.push(best.slice(i,i+4));
+  }else if(S.mode==='team'){
+    ensureTeams(act);
+    const red=act.filter(id=>L.team[id]==='r'),blue=act.filter(id=>L.team[id]==='b');
+    const nc=Math.min(S.courts,Math.floor(Math.min(red.length,blue.length)/2));
+    if(nc<1){toast('各チーム2人以上必要です');return}
+    const scR=restScores(red,nc*2),scB=restScores(blue,nc*2);
+    const pr=red.sort((a,b)=>scR[a]-scR[b]).slice(0,nc*2),pb=blue.sort((a,b)=>scB[a]-scB[b]).slice(0,nc*2);
+    const init=[];for(let i=0;i<nc;i++)init.push(pr[2*i],pr[2*i+1],pb[2*i],pb[2*i+1]);
+    const gR=[],gB=[];init.forEach((_,i)=>(i%4<2?gR:gB).push(i));
+    const best=optimize(init,[gR,gB],W,mean);
+    for(let i=0;i<best.length;i+=4)courts.push(best.slice(i,i+4));
+    rest=act.filter(id=>!best.includes(id));
+  }else{
+    const nc=Math.min(S.courts,Math.floor(act.length/4));
+    const sc=restScores(act,nc*4);
+    const order=act.slice().sort((a,b)=>sc[b]-sc[a]);
+    const nr=act.length-nc*4;rest=order.slice(0,nr);const play=order.slice(nr);
+    const best=optimize(play,[play.map((_,i)=>i)],W,mean);
+    for(let i=0;i<best.length;i+=4)courts.push(best.slice(i,i+4));
+  }
+  L.draft={courts,rest,mode:S.mode};sel=null;saveLocal();render();
   setTimeout(()=>{const el=$('#result');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},30);
 }
-function check(ct,W){
+function check(ct,W,md){
   const [a,b,c,d]=ct,tags=[],tiger=new Set();
   for(const [p,q] of [[a,b],[c,d]])if(ngLv(p,q)){tiger.add(p);tiger.add(q)}
   for(const [p,q] of [[a,c],[a,d],[b,c],[b,d]])if(ngLv(p,q)===2){tiger.add(p);tiger.add(q)}
-  for(const [p,q] of [[a,b],[c,d]]){const pr=`${sn(p)}・${sn(q)}`;
-    const tdy=S.history.some(h=>h.date===today&&h.courts.some(x=>key(x[0],x[1])===key(p,q)||key(x[2],x[3])===key(p,q)));
-    if(tdy)tags.push(pr+'は今日すでに組んだ');else if(W.P[key(p,q)])tags.push(pr+'は最近組んだ')}
+  for(const [p,q] of [[a,b],[c,d]]){const pr=`${sn(p)}・${sn(q)}`,k=key(p,q);
+    if(!W.E[k])tags.push(['hi',pr+'ははじめまして']);
+    else if(md!=='fixed'){if(W.T[k])tags.push(['',pr+'は今日すでに組んだ']);else if(W.P[k])tags.push(['',pr+'は最近組んだ'])}}
   const A=lvOf(a)+lvOf(b),B=lvOf(c)+lvOf(d);
-  if(Math.abs(A-B)>=3)tags.push('強さの差が大きめ');
+  if(Math.abs(A-B)>=3)tags.push(['','強さの差が大きめ']);
   return {tags,tiger};
 }
 function swap(x,y){
@@ -219,51 +413,73 @@ function swap(x,y){
   lists.forEach(l=>l.forEach((id,i)=>{if(id===x)px=[l,i];if(id===y)py=[l,i]}));
   if(px&&py){px[0][px[1]]=y;py[0][py[1]]=x}
 }
-const plBtn=(id,tg,cls)=>`<button class="${cls}${sel===id?' sel':''}" data-sw="${esc(id)}"><span>${esc(nm(id))}</span>${cls==='pl'?lvChip(lvOf(id)):''}${tg&&tg.has(id)?'<span class="tiger" aria-label="注意">🐯</span>':''}</button>`;
-function roundHtml(r,i){
-  return `<div class="round"><b>第${i+1}試合</b>${r.courts.map((c,j)=>`コート${j+1}：${esc(nm(c[0]))}・${esc(nm(c[1]))} vs ${esc(nm(c[2]))}・${esc(nm(c[3]))}`).join('<br>')}${r.rest.length?`<br><small>休憩：${r.rest.map(x=>esc(nm(x))).join('、')}</small>`:''}</div>`;
+const tcls=id=>S.mode==='team'&&L.team[id]?' tm-'+L.team[id]:'';
+const plBtn=(id,tg,cls)=>`<button class="${cls}${sel===id?' sel':''}${tcls(id)}" data-sw="${esc(id)}"><span>${esc(nm(id))}</span>${cls==='pl'?lvChip(lvOf(id)):''}${tg&&tg.has(id)?'<span class="tiger" aria-label="注意">🐯</span>':''}</button>`;
+function roundHtml(r,i,wins){
+  const tm=r.mode==='team';
+  return `<div class="round"><b>第${i+1}試合${r.mode?`<i>${MN[r.mode]||''}</i>`:''}</b>${r.courts.map((c,j)=>`<div class="rl">コート${j+1}：${tm?'<em class="tr">赤</em>':''}${esc(nm(c[0]))}・${esc(nm(c[1]))} vs ${tm?'<em class="tb">青</em>':''}${esc(nm(c[2]))}・${esc(nm(c[3]))}${tm&&wins?`<span class="wbs"><button class="wb r${(r.win||[])[j]==='r'?' on':''}" data-win="${esc(r.id)}|${j}|r">赤勝ち</button><button class="wb b${(r.win||[])[j]==='b'?' on':''}" data-win="${esc(r.id)}|${j}|b">青勝ち</button></span>`:''}</div>`).join('')}${r.rest.length?`<small>休憩：${r.rest.map(x=>esc(nm(x))).join('、')}</small>`:''}</div>`;
+}
+function cardsHtml(){
+  const pc=plays(),ql=q.trim();
+  const fOK=m=>{const s=stOf(m.id);return filt==='all'||(filt==='in'&&s==='in')||(filt==='wait'&&s==='wait')||(filt==='out'&&(s==='off'||s==='left'))};
+  const list=S.members.filter(m=>(!ql||m.name.includes(ql))&&fOK(m));
+  return list.map(m=>{const s=stOf(m.id),p=paceOf(m.id);
+    return `<div class="nc s-${s} g-${m.g||'n'}${tcls(m.id)}"><button class="ncb" data-ab="${esc(m.id)}" aria-label="${esc(m.name)}：${ST[s]}"><span class="nm">${p==='more'?'<i class="pm up">▲</i>':p==='less'?'<i class="pm dn">▽</i>':''}${esc(m.name)}</span>${lvChip(m.lv)}</button>${s==='wait'?'<span class="badge">待ち</span>':s==='left'?'<span class="badge">早退</span>':''}${pc[m.id]?`<span class="pc" aria-label="今日${pc[m.id]}試合">${pc[m.id]}</span>`:''}<button class="more" data-sh="${esc(m.id)}" aria-label="${esc(m.name)}の状態とペース">⋯</button></div>`}).join('')||'<div class="empty" style="grid-column:1/-1">該当する人がいません</div>';
 }
 function rToday(){
-  const act=activeIds().length,tr=S.history.filter(h=>h.date===today),W=weights();
-  let h=`<div class="panel"><div class="ph"><h2>今日の参加者</h2><div class="cnt">参加 <b>${act}</b>人 ・ 休み <b>${S.members.length-act}</b>人</div></div>
-  <p class="hint">名前をタップすると休み（黄色いクリップ）に。もう一度で参加に戻ります。</p>
-  <div class="cards">${S.members.map(m=>`<button class="nc${L.absent.includes(m.id)?' off':''}" data-ab="${esc(m.id)}" aria-pressed="${L.absent.includes(m.id)}"><span class="nm">${esc(m.name)}</span>${lvChip(m.lv)}</button>`).join('')}</div>
-  <div class="seg" role="group" aria-label="組み合わせ方">
-   <button data-mode="sum" class="${S.mode==='sum'?'on':''}">合計レベル<small>強い人＋弱い人で釣り合い</small></button>
-   <button data-mode="same" class="${S.mode==='same'?'on':''}">同レベル<small>近い強さ同士で対戦</small></button></div>
-  <div class="row"><div class="step"><button id="cm" aria-label="コートを減らす">−</button><b>コート ${S.courts}面</b><button id="cp" aria-label="コートを増やす">＋</button></div>
-  <button class="btn small" id="allIn">全員参加に戻す</button></div>
+  const tr=todayR(),W=weights(),cnt={in:0,wait:0,off:0,left:0};S.members.forEach(m=>cnt[stOf(m.id)]++);
+  const waits=S.members.filter(m=>stOf(m.id)==='wait');
+  let extra='';
+  if(S.mode==='team'){const act=activeIds(),r=act.filter(id=>L.team[id]==='r').length,b=act.filter(id=>L.team[id]==='b').length;
+    extra=`<div class="mx">${Object.keys(L.team).length?`<span><em class="tr">赤</em>${r}人 <em class="tb">青</em>${b}人</span>`:'<span>最初のペア決めで赤・青に分けます</span>'}<button class="chip" id="reTeam">チームを組み直す</button></div>`}
+  if(S.mode==='fixed')extra=`<div class="mx"><span>${L.fixed.length?`固定ペア ${L.fixed.length}組${L.fixed.some(u=>u.length===3)?'（1組は3人で交代）':''}`:'最初のペア決めでペアを作ります'}</span><button class="chip" id="rePair">ペアを組み直す</button></div>`;
+  let h=`<div class="panel"><div class="ph"><h2>今日の参加者</h2><div class="cnt">参加 <b>${cnt.in}</b> ・ 待ち <b>${cnt.wait}</b> ・ 休み <b>${cnt.off}</b>${cnt.left?` ・ 早退 <b>${cnt.left}</b>`:''}</div></div>
+  ${waits.length?`<div class="waitbox"><b>⏳ 到着待ち</b>${waits.map(m=>`<button class="chip arr" data-arr="${esc(m.id)}">${esc(m.name)} <span>到着✓</span></button>`).join('')}</div>`:''}
+  <div class="bulk"><button class="chip" id="prevIn">↺ 前回の参加者</button><button class="chip" id="allIn">全員参加</button><button class="chip" id="allOut">全員休み</button></div>
+  <div class="row" style="margin:10px 0 8px"><input type="search" id="q" placeholder="名前で探す" value="${esc(q)}" autocomplete="off" enterkeyhint="search"><div class="mini">${[['all','全員'],['in','参加'],['wait','待ち'],['out','休み']].map(([k,t])=>`<button data-f="${k}" class="${filt===k?'on':''}">${t}</button>`).join('')}</div></div>
+  <p class="hint">タップで参加⇄休み。「⋯」で到着待ち・早退・今日の試合ペースを変更。▲＝試合多め、▽＝少なめ。</p>
+  <div class="cards" id="cards">${cardsHtml()}</div>
+  <div class="modes" role="group" aria-label="対戦モード">${MODES.map(([k,t,s])=>`<button data-mode="${k}" class="${S.mode===k?'on':''}">${t}<small>${s}</small></button>`).join('')}</div>
+  ${extra}
+  <div class="opt"><span>男女</span><div class="mini">${[['off','気にしない'],['balance','偏りを避ける'],['mixed','ミックス優先']].map(([k,t])=>`<button data-gm="${k}" class="${S.gmode===k?'on':''}">${t}</button>`).join('')}</div></div>
+  <div class="row"><div class="step"><button id="cm" aria-label="コートを減らす">−</button><b>コート ${S.courts}面</b><button id="cp" aria-label="コートを増やす">＋</button></div></div>
   <div class="row"><button class="btn pri" id="gen">${L.draft?'作り直す':`第${tr.length+1}試合のペアを決める`}</button></div></div>`;
-  if(L.draft){
-    h+=`<div class="panel" id="result"><div class="ph"><h2>第${tr.length+1}試合（案）</h2><span class="cnt">${S.mode==='same'?'同レベル':'合計レベル'}</span></div>
+  if(L.draft){const md=L.draft.mode||S.mode,tm=md==='team';
+    h+=`<div class="panel" id="result"><div class="ph"><h2>第${tr.length+1}試合（案）</h2><span class="cnt">${MN[md]}</span></div>
     <p class="hint">名前を2つ続けてタップすると入れ替えできます（休憩の人とも入れ替え可）。</p><div class="courts">`+
-    L.draft.courts.map((ct,i)=>{const r=check(ct,W);return `<div class="court"><h3><span>コート${i+1}</span><em>合計 ${lvOf(ct[0])+lvOf(ct[1])} 対 ${lvOf(ct[2])+lvOf(ct[3])}</em></h3>
+    L.draft.courts.map((ct,i)=>{const r=check(ct,W,md);return `<div class="court"><h3><span>コート${i+1}</span><em>${tm?'赤 ':''}${lvOf(ct[0])+lvOf(ct[1])} 対 ${lvOf(ct[2])+lvOf(ct[3])}${tm?' 青':''}</em></h3>
       <div class="pitch"><div class="side">${ct.slice(0,2).map(id=>plBtn(id,r.tiger,'pl')).join('')}</div><div class="side">${ct.slice(2).map(id=>plBtn(id,r.tiger,'pl')).join('')}</div></div>
-      ${r.tags.length?`<div class="warn">${r.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div>`}).join('')+
+      ${r.tags.length?`<div class="warn">${r.tags.map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('')}</div>`:''}</div>`}).join('')+
     `</div>${L.draft.rest.length?`<div class="rest"><b>休憩</b>${L.draft.rest.map(id=>plBtn(id,null,'rc')).join('')}</div>`:''}
     <div class="row"><button class="btn pri go" id="ok">この組み合わせで確定</button><button class="btn small" id="cancel">やめる</button></div></div>`;
   }
-  if(tr.length)h+=`<div class="panel"><h2 style="margin-bottom:10px">今日の記録</h2><div class="list">${tr.map((r,i)=>roundHtml(r,i)).join('')}</div>
+  if(tr.length){
+    const tw={r:0,b:0};tr.forEach(r=>(r.win||[]).forEach(w=>{if(w)tw[w]++}));
+    const anyTeam=tr.some(r=>r.mode==='team');
+    h+=`<div class="panel"><div class="ph"><h2>今日の記録</h2>${anyTeam?`<span class="score"><em class="tr">赤</em> ${tw.r} − ${tw.b} <em class="tb">青</em></span>`:''}</div><div class="list" style="margin-top:8px">${tr.map((r,i)=>roundHtml(r,i,true)).join('')}</div>
+    <button class="btn pri" id="announce" style="width:100%;margin-top:12px">📣 第${tr.length}試合を発表する</button>
     <button class="btn ghost" id="undo">${armed==='undo'?'もう一度押すと、今の案を捨てて戻します':`↶ 第${tr.length}試合の確定を取り消して調整し直す`}</button></div>`;
+  }
   $('#v-today').innerHTML=h;
 }
 function rMembers(){
   $('#v-members').innerHTML=`<div class="panel"><h2>メンバー（${S.members.length}人）</h2>
-  <form class="row" id="addM"><input type="text" id="mName" placeholder="名前を入力" maxlength="20" autocomplete="off"><select id="mLv" class="lvs" aria-label="レベル">${lvOpts(4)}</select><button class="btn go">追加</button></form>
-  <div class="list">${S.members.map(m=>`<div class="li"><span class="nm">${esc(m.name)}</span><select class="lvs" data-lv="${esc(m.id)}" aria-label="${esc(m.name)}のレベル">${lvOpts(m.lv)}</select><button class="del" data-dm="${esc(m.id)}">${armed==='m'+m.id?'もう一度で削除':'削除'}</button></div>`).join('')||'<div class="empty">まだいません</div>'}</div>
-  <p class="note">レベルは 殿堂入り・エース・上級・中級・下級・初級・初心者 の7段階です。</p></div>
+  <form id="addM"><div class="row"><input type="text" id="mName" placeholder="名前を入力" maxlength="20" autocomplete="off"></div>
+  <div class="row"><select id="mG" class="gs" aria-label="性別">${gOpts('')}</select><select id="mP" class="ps" aria-label="試合ペース">${pOpts('n')}</select><select id="mLv" class="lvs" aria-label="レベル">${lvOpts(4)}</select><button class="btn go">追加</button></div></form>
+  <div class="list">${S.members.map(m=>`<div class="li wrap"><span class="nm">${esc(m.name)}</span><span class="ctrls"><select class="gs" data-g="${esc(m.id)}" aria-label="${esc(m.name)}の性別">${gOpts(m.g)}</select><select class="ps" data-p="${esc(m.id)}" aria-label="${esc(m.name)}の試合ペース">${pOpts(m.pace)}</select><select class="lvs" data-lv="${esc(m.id)}" aria-label="${esc(m.name)}のレベル">${lvOpts(m.lv)}</select><button class="del" data-dm="${esc(m.id)}">${armed==='m'+m.id?'もう一度で削除':'削除'}</button></span></div>`).join('')||'<div class="empty">まだいません</div>'}</div>
+  <p class="note">レベルは 7 殿堂入り・6 エース・5 上級・4 中級・3 下級・2 初級・1 初心者 です。<br>試合ペースは「いつもの希望」です。当日だけ変えるときは、今日のタブの「⋯」から変更できます。</p></div>
   <div class="panel"><h2>バックアップ</h2><p class="hint" style="margin-top:6px">データはこのスマホの中だけに保存されます。機種変更や別のスマホで使うときは、書き出したファイルを読み込んでください。</p>
   <div class="row"><button class="btn go" id="exp">書き出す</button><label class="btn" style="display:flex;align-items:center;cursor:pointer">読み込む<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
   <div class="row"><button class="btn small" id="wipe" style="color:#d0483a">${armed==='wipe'?'もう一度押すと全データを消します':'全データを消して最初から'}</button></div></div>`;
 }
 function rNg(){
   if(S.ngPass&&!unlocked){
-    $('#v-ng').innerHTML=`<div class="panel lock"><div class="ic">🔒</div><h2>NG設定はロック中です</h2><p class="hint" style="margin-top:6px">パスワードを入れると開きます。</p>
+    $('#v-ng').innerHTML=`<div class="panel lock"><div class="ic">🔒</div><h2>ペア設定はロック中です</h2><p class="hint" style="margin-top:6px">パスワードを入れると開きます。</p>
     <form id="unlockF" class="row" style="justify-content:center"><input type="password" id="pw" placeholder="パスワード" autocomplete="current-password" style="max-width:240px"><button class="btn go">開く</button></form>
     <p class="err">${esc(lockMsg)}</p>
     <details style="text-align:left;margin-top:10px"><summary class="hint" style="cursor:pointer">パスワードを忘れた場合</summary>
-    <p class="hint">パスワードは取り出せません。NGペアの登録をすべて消すと、ロックも解除されます（メンバーや履歴は残ります）。</p>
-    <button class="btn small" id="forgot" style="color:#d0483a">${armed==='forgot'?'もう一度押すとNG設定を全部消します':'NG設定を全部消してロック解除'}</button></details></div>`;
+    <p class="hint">パスワードは取り出せません。ペア設定（組ませない・組ませたい）をすべて消すと、ロックも解除されます（メンバーや履歴は残ります）。</p>
+    <button class="btn small" id="forgot" style="color:#d0483a">${armed==='forgot'?'もう一度押すとペア設定を全部消します':'ペア設定を全部消してロック解除'}</button></details></div>`;
     return;
   }
   const opts=S.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
@@ -272,9 +488,12 @@ function rNg(){
   <form id="addNg"><div class="row"><select id="ngA" aria-label="1人目">${opts}</select><select id="ngB" aria-label="2人目">${opts}</select></div>
   <div class="row radio"><label><input type="radio" name="lv" value="2" checked>絶対NG</label><label><input type="radio" name="lv" value="1">できれば避けたい</label><button class="btn go">追加</button></div></form>
   <div class="list">${S.ng.map((n,i)=>`<div class="li"><span class="nm">${esc(nm(n.a))} と ${esc(nm(n.b))}</span><span class="tag t${n.lv}">${n.lv===2?'絶対NG':'避けたい'}</span><button class="del" data-dn="${i}">${armed==='n'+i?'もう一度で削除':'削除'}</button></div>`).join('')||'<div class="empty">登録なし</div>'}</div>
-  <p class="note">絶対NG：ペアにせず、同じコートにもなるべく入れません。<br>できれば避けたい：ペアはなるべく避けます。</p></div>
+  <p class="note">絶対NG：ペアにせず、同じコートにもなるべく入れません（すべてのモード共通）。<br>できれば避けたい：ペアはなるべく避けます。</p></div>
+  <div class="panel"><h2>組ませたいペア</h2><p class="hint" style="margin-top:6px">新しく入った人とフォロー上手な人など。その日まだ組んでいなければ、なるべくペアにします（毎試合ではありません）。画面に印は出ません。</p>
+  <form id="addLike"><div class="row"><select id="lkA" aria-label="1人目">${opts}</select><select id="lkB" aria-label="2人目">${opts}</select><button class="btn go">追加</button></div></form>
+  <div class="list">${S.like.map((n,i)=>`<div class="li"><span class="nm">${esc(nm(n.a))} と ${esc(nm(n.b))}</span><button class="del" data-dl="${i}">${armed==='l'+i?'もう一度で削除':'削除'}</button></div>`).join('')||'<div class="empty">登録なし</div>'}</div></div>
   <div class="panel"><h2>パスワード</h2>
-  ${S.ngPass?`<p class="hint" style="margin-top:6px">設定済みです。ほかのタブに移ると自動でロックされます。</p>`:`<p class="hint" style="margin-top:6px">設定すると、このタブを開くたびにパスワードが必要になります。</p>`}
+  ${S.ngPass?`<p class="hint" style="margin-top:6px">設定済みです。ほかのタブに移ると自動でロックされます（組ませたいペアも一緒に守られます）。</p>`:`<p class="hint" style="margin-top:6px">設定すると、このタブを開くたびにパスワードが必要になります。</p>`}
   <form id="passF"><div class="row"><input type="password" id="p1" placeholder="${S.ngPass?'新しいパスワード':'パスワード（4文字以上）'}" autocomplete="new-password"><input type="password" id="p2" placeholder="もう一度入力" autocomplete="new-password"></div>
   <div class="row"><button class="btn go">${S.ngPass?'変更する':'設定する'}</button>${S.ngPass?`<button type="button" class="btn small" id="remPass">${armed==='rem'?'もう一度押すと解除':'パスワードを解除'}</button>`:''}</div></form><p class="err">${esc(lockMsg)}</p></div>`;
 }
@@ -287,51 +506,114 @@ function rHist(){
     stat=`<div class="list">${e.map(([id,n])=>`<div class="li"><span class="nm">${esc(nm(id))}</span><small>${n}回</small></div>`).join('')||'<div class="empty">まだペアの記録がありません</div>'}</div>${never.length?`<p class="hint" style="margin-top:8px">まだ組んでいない人：${never.join('、')}</p>`:''}`}
   $('#v-hist').innerHTML=`<div class="panel"><h2>誰と組んだか調べる</h2>
   <div class="row"><select id="lk" aria-label="メンバーを選ぶ"><option value="">メンバーを選ぶ</option>${S.members.map(m=>`<option value="${esc(m.id)}"${lookup===m.id?' selected':''}>${esc(m.name)}</option>`).join('')}</select></div>${stat}</div>
-  <div class="panel"><h2>これまでの記録</h2>${dates.map(d=>{const rs=S.history.filter(h=>h.date===d);return `<h3 class="dh">${fmt(d)}${d===today?'（今日）':''}</h3><div class="list">${rs.map((r,i)=>roundHtml(r,i)+`<div style="text-align:right;padding:0 10px 2px"><button class="del" data-dh="${esc(r.id)}">${armed==='h'+r.id?'もう一度で削除':'この試合を削除'}</button></div>`).join('')}</div>`}).join('')||'<div class="empty">まだ記録がありません</div>'}</div>`;
+  <div class="panel"><h2>これまでの記録</h2>${dates.map(d=>{const rs=S.history.filter(h=>h.date===d);return `<h3 class="dh">${fmt(d)}${d===today?'（今日）':''}</h3><div class="list">${rs.map((r,i)=>roundHtml(r,i,false)+`<div style="text-align:right;padding:0 10px 2px"><button class="del" data-dh="${esc(r.id)}">${armed==='h'+r.id?'もう一度で削除':'この試合を削除'}</button></div>`).join('')}</div>`}).join('')||'<div class="empty">まだ記録がありません</div>'}</div>`;
+}
+function rSheet(){
+  const el=$('#sheet');if(!sheetId||!mem(sheetId)){el.hidden=true;el.innerHTML='';return}
+  const m=mem(sheetId),s=stOf(sheetId),p=paceOf(sheetId),pc=plays()[sheetId]||0;
+  el.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(m.name)}の設定"><div class="sh-h"><b>${esc(m.name)}</b>${lvChip(m.lv)}<span class="cnt">今日 ${pc}試合</span></div>
+  <div class="lbl">今日の状態</div><div class="g4">${Object.entries(ST).map(([k,t])=>`<button data-ss="${k}" class="${s===k?'on':''}">${t}</button>`).join('')}</div>
+  <div class="lbl">今日の試合ペース</div><div class="g3">${Object.entries(PACE).map(([k,t])=>`<button data-sp="${k}" class="${p===k?'on':''}">${k==='more'?'▲ ':k==='less'?'▽ ':''}${t}</button>`).join('')}</div>
+  <p class="hint">いつもの設定は「試合${PACE[m.pace]}」です（メンバーのタブで変更）。今日の変更は日付が変わると戻ります。</p>
+  <button class="btn pri" id="shClose" style="width:100%">閉じる</button></div>`;
+  el.hidden=false;
+}
+function openStage(anim){
+  const tr=todayR();if(!tr.length)return;
+  stage={n:tr.length,r:tr[tr.length-1]};renderStage(anim);
+  try{const el=document.documentElement;el.requestFullscreen&&el.requestFullscreen().catch(()=>{})}catch(e){}
+}
+function stageText(){const {n,r}=stage,tm=r.mode==='team';return `【Civic Feathers 第${n}試合】\n`+r.courts.map((c,j)=>`コート${j+1}：${tm?'赤 ':''}${nm(c[0])}・${nm(c[1])} vs ${tm?'青 ':''}${nm(c[2])}・${nm(c[3])}`).join('\n')+(r.rest.length?`\n休憩：${r.rest.map(nm).join('、')}`:'')}
+function renderStage(anim){
+  const el=$('#stage');if(!stage){el.hidden=true;el.innerHTML='';return}
+  const {n,r}=stage,tm=r.mode==='team',sp=id=>`<span class="rn" data-f="${esc(nm(id))}">${esc(nm(id))}</span>`;
+  el.innerHTML=`<div class="st-in"><div class="st-h"><span>Civic Feathers${r.mode?' ・ '+(MN[r.mode]||''):''}</span><h2>第${n}試合</h2></div>
+  <div class="st-courts">${r.courts.map((c,j)=>`<div class="st-c"><div class="st-n">コート${j+1}</div><div class="st-m"><div class="st-p${tm?' tr':''}">${tm?'<i>赤</i>':''}${sp(c[0])}<br>${sp(c[1])}</div><div class="st-vs">VS</div><div class="st-p${tm?' tb':''}">${tm?'<i>青</i>':''}${sp(c[2])}<br>${sp(c[3])}</div></div></div>`).join('')}</div>
+  ${r.rest.length?`<div class="st-r"><b>休憩</b>${r.rest.map(x=>`<span>${esc(nm(x))}</span>`).join('')}</div>`:''}
+  <div class="st-btns"><button id="stSpin">🎲 ルーレット</button><button id="stCopy">テキストをコピー</button><button id="stClose">閉じる</button></div></div>`;
+  el.hidden=false;
+  if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches)spin();
+}
+function spin(){
+  const spans=[...document.querySelectorAll('#stage .rn')];if(!spans.length)return;
+  const pool=S.members.map(m=>m.name);clearInterval(spin.t);
+  const start=performance.now(),stopAt=spans.map((_,i)=>700+i*260);
+  spans.forEach(s=>s.classList.add('spin'));
+  spin.t=setInterval(()=>{const t=performance.now()-start;let live=0;
+    spans.forEach((s,i)=>{if(t<stopAt[i]){live++;s.textContent=pool[Math.floor(Math.random()*pool.length)]}
+      else if(s.classList.contains('spin')){s.textContent=s.dataset.f;s.classList.remove('spin');s.classList.add('pop')}});
+    if(!live)clearInterval(spin.t)},70);
 }
 function render(){
   $('#hd').textContent=`${fmt(today)}・${S.members.length}人`;
-  rToday();rMembers();rNg();rHist();
+  rToday();rMembers();rNg();rHist();rSheet();
   for(const v of ['today','members','ng','hist'])$('#v-'+v).hidden=v!==view;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
 }
 function arm(k){if(armed!==k){armed=k;render();return false}armed='';return true}
 document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){sheetId=null;rSheet();return}
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.v){if(t.dataset.v!=='ng')unlocked=false;view=t.dataset.v;armed='';lockMsg='';render();scrollTo(0,0);return}
-  if(t.dataset.mode){S.mode=t.dataset.mode;saveLocal();render();return}
-  if(t.dataset.ab){const id=t.dataset.ab;L.absent=L.absent.includes(id)?L.absent.filter(x=>x!==id):[...L.absent,id];L.draft=null;saveLocal();render();return}
+  if(t.dataset.f){filt=t.dataset.f;render();return}
+  if(t.dataset.gm){S.gmode=t.dataset.gm;L.draft=null;saveLocal();render();return}
+  if(t.dataset.mode){S.mode=t.dataset.mode;L.draft=null;saveLocal();render();return}
+  if(t.dataset.ab){const id=t.dataset.ab;setSt(id,stOf(id)==='in'?'off':'in');render();return}
+  if(t.dataset.arr){setSt(t.dataset.arr,'in');render();toast(`${sn(t.dataset.arr)}さんが到着しました`);return}
+  if(t.dataset.sh){sheetId=t.dataset.sh;rSheet();return}
+  if(t.dataset.ss){setSt(sheetId,t.dataset.ss);render();return}
+  if(t.dataset.sp){const m=mem(sheetId);if(t.dataset.sp===m.pace)delete L.pace[sheetId];else L.pace[sheetId]=t.dataset.sp;L.draft=null;saveLocal();render();return}
+  if(t.dataset.win){const [rid,j,w]=t.dataset.win.split('|');const r=S.history.find(h=>h.id===rid);if(r){r.win=r.win||[];r.win[+j]=r.win[+j]===w?null:w;save();render()}return}
+  if(t.dataset.dl){if(!arm('l'+t.dataset.dl))return;S.like.splice(+t.dataset.dl,1);save();render();return}
   if(t.dataset.sw){const id=t.dataset.sw;if(!sel)sel=id;else if(sel===id)sel=null;else{swap(sel,id);sel=null;saveLocal()}render();return}
-  if(t.dataset.dm){if(!arm('m'+t.dataset.dm))return;const id=t.dataset.dm;S.members=S.members.filter(m=>m.id!==id);S.ng=S.ng.filter(n=>n.a!==id&&n.b!==id);L.draft=null;save();render();return}
+  if(t.dataset.dm){if(!arm('m'+t.dataset.dm))return;const id=t.dataset.dm;S.members=S.members.filter(m=>m.id!==id);S.ng=S.ng.filter(n=>n.a!==id&&n.b!==id);S.like=S.like.filter(n=>n.a!==id&&n.b!==id);L.draft=null;save();render();return}
   if(t.dataset.dn){if(!arm('n'+t.dataset.dn))return;S.ng.splice(+t.dataset.dn,1);save();render();return}
   if(t.dataset.dh){if(!arm('h'+t.dataset.dh))return;S.history=S.history.filter(h=>h.id!==t.dataset.dh);save();render();return}
   switch(t.id){
     case 'gen':armed='';generate();break;
     case 'cm':if(S.courts>1){S.courts--;L.draft=null;saveLocal();render()}break;
     case 'cp':if(S.courts<8){S.courts++;L.draft=null;saveLocal();render()}break;
-    case 'allIn':L.absent=[];L.draft=null;saveLocal();render();break;
+    case 'allIn':S.members.forEach(m=>setSt(m.id,'in'));render();break;
+    case 'allOut':S.members.forEach(m=>setSt(m.id,'off'));render();break;
+    case 'prevIn':{const ds=[...new Set(S.history.map(h=>h.date).filter(d=>d!==today))].sort();const d=ds[ds.length-1];
+      if(!d){toast('前回の記録がありません');break}
+      const ids=new Set();S.history.filter(h=>h.date===d).forEach(h=>{h.courts.flat().forEach(x=>ids.add(x));h.rest.forEach(x=>ids.add(x))});
+      S.members.forEach(m=>setSt(m.id,ids.has(m.id)?'in':'off'));render();toast(`${fmt(d)}の参加者 ${ids.size}人を呼び出しました`);break}
+    case 'reTeam':L.team={};L.draft=null;saveLocal();render();toast('次のペア決めでチームを組み直します');break;
+    case 'rePair':L.fixed=[];L.draft=null;saveLocal();render();toast('次のペア決めでペアを組み直します');break;
+    case 'shClose':sheetId=null;rSheet();break;
     case 'cancel':L.draft=null;sel=null;saveLocal();render();break;
-    case 'ok':S.history.push({id:'h'+Date.now(),date:today,courts:L.draft.courts,rest:L.draft.rest});L.draft=null;sel=null;armed='';save();render();toast('記録しました');break;
+    case 'ok':S.history.push({id:'h'+Date.now(),date:today,mode:L.draft.mode||S.mode,courts:L.draft.courts,rest:L.draft.rest});L.draft=null;sel=null;armed='';save();render();openStage(true);break;
     case 'undo':{if(L.draft&&!arm('undo'))return;armed='';
       let idx=-1;S.history.forEach((h,i)=>{if(h.date===today)idx=i});if(idx<0)return;
-      const r=S.history.splice(idx,1)[0];L.draft={courts:r.courts,rest:r.rest};sel=null;save();render();toast('確定を取り消しました');
+      const r=S.history.splice(idx,1)[0];L.draft={courts:r.courts,rest:r.rest,mode:r.mode||S.mode};sel=null;save();render();toast('確定を取り消しました');
       setTimeout(()=>{const el=$('#result');el&&el.scrollIntoView({behavior:'smooth',block:'start'})},30);break}
+    case 'announce':openStage(false);break;
+    case 'stSpin':spin();break;
+    case 'stClose':clearInterval(spin.t);stage=null;renderStage();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}break;
+    case 'stCopy':{const tx=stageText();const done=()=>toast('コピーしました。LINEなどに貼り付けできます');
+      const fb=()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('コピーできませんでした')}ta.remove()};
+      if(navigator.clipboard)navigator.clipboard.writeText(tx).then(done,fb);else fb();break}
     case 'exp':{const d=new Date(),s=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
       const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`civic-feathers-backup-${s}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('書き出しました');break}
-    case 'wipe':if(!arm('wipe'))return;S={rev:(S.rev||0)+1,lvScale:7,mode:S.mode,courts:S.courts,ngPass:null,members:[],ng:[],history:[]};L={absent:[],draft:null,day:today};saveLocal();render();toast('全データを消しました');break;
+    case 'wipe':if(!arm('wipe'))return;S={rev:(S.rev||0)+1,lvScale:7,mode:S.mode,courts:S.courts,ngPass:null,gmode:S.gmode,members:[],ng:[],like:[],history:[]};L={day:today};fixL();saveLocal();render();toast('全データを消しました');break;
     case 'lockNow':unlocked=false;lockMsg='';render();break;
     case 'remPass':if(!arm('rem'))return;S.ngPass=null;save();render();toast('パスワードを解除しました');break;
-    case 'forgot':if(!arm('forgot'))return;S.ng=[];S.ngPass=null;unlocked=false;save();render();toast('NG設定を消しました');break;
+    case 'forgot':if(!arm('forgot'))return;S.ng=[];S.like=[];S.ngPass=null;unlocked=false;save();render();toast('ペア設定を消しました');break;
   }
 });
 document.addEventListener('submit',async e=>{
   e.preventDefault();const id=e.target.id;
   if(id==='addM'){const v=$('#mName').value.trim();if(!v)return;
     if(S.members.some(m=>m.name===v)){toast('同じ名前がいます');return}
-    S.members.push({id:'m'+Date.now().toString(36),name:v,lv:+$('#mLv').value});save();render();setTimeout(()=>$('#mName').focus(),0)}
+    S.members.push({id:'m'+Date.now().toString(36),name:v,lv:+$('#mLv').value,g:$('#mG').value,pace:$('#mP').value});save();render();setTimeout(()=>$('#mName').focus(),0)}
   if(id==='addNg'){const a=$('#ngA').value,b=$('#ngB').value,lv=+document.querySelector('input[name=lv]:checked').value;
     if(a===b){toast('別々の2人を選んでください');return}
     const ex=S.ng.find(n=>key(n.a,n.b)===key(a,b));if(ex)ex.lv=lv;else S.ng.push({a,b,lv});save();render()}
+  if(id==='addLike'){const a=$('#lkA').value,b=$('#lkB').value;
+    if(a===b){toast('別々の2人を選んでください');return}
+    if(ngLv(a,b)){toast('この2人はNGに登録されています');return}
+    if(!isLike(a,b))S.like.push({a,b});save();render()}
   if(id==='unlockF'){const h=await hash($('#pw').value);if(h===S.ngPass){unlocked=true;lockMsg=''}else lockMsg='パスワードが違います';render()}
   if(id==='passF'){const p1=$('#p1').value,p2=$('#p2').value;
     if(p1.length<4)lockMsg='4文字以上にしてください';else if(p1!==p2)lockMsg='2回の入力が一致しません';
@@ -339,12 +621,17 @@ document.addEventListener('submit',async e=>{
     render()}
 });
 document.addEventListener('change',e=>{
-  if(e.target.id==='imp'&&e.target.files[0]){e.target.files[0].text().then(t=>{const d=JSON.parse(t);
+  const t=e.target;
+  if(t.id==='imp'&&t.files[0]){t.files[0].text().then(tx=>{const d=JSON.parse(tx);
     if(!Array.isArray(d.members)||!Array.isArray(d.ng)||!Array.isArray(d.history))throw 0;
-    S=migrate(d);L.draft=null;L.absent=[];unlocked=false;saveLocal();render();toast('読み込みました')}).catch(()=>toast('このファイルは読み込めません'));e.target.value='';return}
-  if(e.target.id==='lk'){lookup=e.target.value;render();return}
-  if(e.target.dataset.lv){const m=S.members.find(x=>x.id===e.target.dataset.lv);if(m){m.lv=+e.target.value;L.draft=null;save();render()}}
+    S=migrate(d);L={day:today};fixL();unlocked=false;saveLocal();render();toast('読み込みました')}).catch(()=>toast('このファイルは読み込めません'));t.value='';return}
+  if(t.id==='lk'){lookup=t.value;render();return}
+  const m=S.members.find(x=>x.id===(t.dataset.g||t.dataset.p||t.dataset.lv));if(!m)return;
+  if(t.dataset.g!==undefined)m.g=t.value;else if(t.dataset.p!==undefined)m.pace=t.value;else if(t.dataset.lv!==undefined)m.lv=+t.value;
+  L.draft=null;save();render();
 });
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#cards').innerHTML=cardsHtml()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetId){sheetId=null;rSheet()}else if(stage){$('#stClose')&&$('#stClose').click()}}});
 saveLocal();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
