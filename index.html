@@ -169,6 +169,16 @@ em.tr{background:#ef5b5b}em.tb{background:#2b7fe0}
 .rn.pop{animation:pop .35s ease-out}
 @keyframes pop{0%{transform:scale(1.35);color:#e0702a}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.sheet,.rn.pop{animation:none}}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.pchip{position:relative;min-height:40px;padding:0 6px 0 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.pchip b{min-width:22px;height:22px;border-radius:11px;background:var(--card);color:var(--deep);font:700 12px/22px Fredoka,sans-serif;text-align:center}
+.pchip.g-m{box-shadow:inset 3px 0 0 #2b9be0}.pchip.g-f{box-shadow:inset 3px 0 0 #f07aa0}
+.pchip.tm-r{background:#ffe3e3}.pchip.tm-b{background:#dcebff}
+.addlist{display:flex;flex-wrap:wrap;gap:6px;max-height:45vh;overflow:auto;margin:10px 0 14px}
+.chip.addin span{font-size:11px;color:var(--mut);margin-left:4px}
+.gobar{position:sticky;bottom:86px;width:100%;z-index:4}
+nav{grid-template-columns:repeat(5,1fr)!important}
+nav button{font-size:11.5px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -179,7 +189,8 @@ em.tr{background:#ef5b5b}em.tb{background:#2b7fe0}
 <div class="brand"><h1>Civic Feathers</h1><span class="tg">ペア決め</span><span class="dt" id="hd"></span></div>
 </header>
 <main>
-<section id="v-today"></section>
+<section id="v-att"></section>
+<section id="v-game" hidden></section>
 <section id="v-members" hidden></section>
 <section id="v-ng" hidden></section>
 <section id="v-hist" hidden></section>
@@ -188,7 +199,8 @@ em.tr{background:#ef5b5b}em.tb{background:#2b7fe0}
 <div class="stage" id="stage" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 <nav id="nav">
-<button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/></svg>今日</button>
+<button data-v="att"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg>出欠</button>
+<button data-v="game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18"/></svg>試合</button>
 <button data-v="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6-.3 4.8 1.2 5.5 4.4"/></svg>メンバー</button>
 <button data-v="ng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>ペア設定</button>
 <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 3.5V8h4.5M12 7.5V12l3 2"/></svg>履歴</button>
@@ -232,7 +244,7 @@ function fixL(){
     for(const k in L.st)if(L.st[k]!=='off')delete L.st[k]}
 }
 fixL();
-let sel=null,view='today',lookup='',armed='',unlocked=false,lockMsg='',stage=null,q='',filt='all',sheetId=null;
+let sel=null,view='att',lookup='',armed='',unlocked=false,lockMsg='',stage=null,q='',filt='all',sheetId=null,addQ='';
 const mem=id=>S.members.find(m=>m.id===id);
 const nm=id=>(mem(id)||{name:'（削除済み）'}).name;
 const sn=id=>nm(id).split(' ')[0];
@@ -426,19 +438,30 @@ function cardsHtml(){
   return list.map(m=>{const s=stOf(m.id),p=paceOf(m.id);
     return `<div class="nc s-${s} g-${m.g||'n'}${tcls(m.id)}"><button class="ncb" data-ab="${esc(m.id)}" aria-label="${esc(m.name)}：${ST[s]}"><span class="nm">${p==='more'?'<i class="pm up">▲</i>':p==='less'?'<i class="pm dn">▽</i>':''}${esc(m.name)}</span>${lvChip(m.lv)}</button>${s==='wait'?'<span class="badge">待ち</span>':s==='left'?'<span class="badge">早退</span>':''}${pc[m.id]?`<span class="pc" aria-label="今日${pc[m.id]}試合">${pc[m.id]}</span>`:''}<button class="more" data-sh="${esc(m.id)}" aria-label="${esc(m.name)}の状態とペース">⋯</button></div>`}).join('')||'<div class="empty" style="grid-column:1/-1">該当する人がいません</div>';
 }
-function rToday(){
-  const tr=todayR(),W=weights(),cnt={in:0,wait:0,off:0,left:0};S.members.forEach(m=>cnt[stOf(m.id)]++);
+function rAtt(){
+  const cnt={in:0,wait:0,off:0,left:0};S.members.forEach(m=>cnt[stOf(m.id)]++);
   const waits=S.members.filter(m=>stOf(m.id)==='wait');
-  let extra='';
-  if(S.mode==='team'){const act=activeIds(),r=act.filter(id=>L.team[id]==='r').length,b=act.filter(id=>L.team[id]==='b').length;
-    extra=`<div class="mx">${Object.keys(L.team).length?`<span><em class="tr">赤</em>${r}人 <em class="tb">青</em>${b}人</span>`:'<span>最初のペア決めで赤・青に分けます</span>'}<button class="chip" id="reTeam">チームを組み直す</button></div>`}
-  if(S.mode==='fixed')extra=`<div class="mx"><span>${L.fixed.length?`固定ペア ${L.fixed.length}組${L.fixed.some(u=>u.length===3)?'（1組は3人で交代）':''}`:'最初のペア決めでペアを作ります'}</span><button class="chip" id="rePair">ペアを組み直す</button></div>`;
-  let h=`<div class="panel"><div class="ph"><h2>今日の参加者</h2><div class="cnt">参加 <b>${cnt.in}</b> ・ 待ち <b>${cnt.wait}</b> ・ 休み <b>${cnt.off}</b>${cnt.left?` ・ 早退 <b>${cnt.left}</b>`:''}</div></div>
+  $('#v-att').innerHTML=`<div class="panel"><div class="ph"><h2>今日の出欠</h2><div class="cnt">参加 <b>${cnt.in}</b> ・ 待ち <b>${cnt.wait}</b> ・ 休み <b>${cnt.off}</b>${cnt.left?` ・ 早退 <b>${cnt.left}</b>`:''}</div></div>
   ${waits.length?`<div class="waitbox"><b>⏳ 到着待ち</b>${waits.map(m=>`<button class="chip arr" data-arr="${esc(m.id)}">${esc(m.name)} <span>到着✓</span></button>`).join('')}</div>`:''}
   <div class="bulk"><button class="chip" id="prevIn">↺ 前回の参加者</button><button class="chip" id="allIn">全員参加</button><button class="chip" id="allOut">全員休み</button></div>
   <div class="row" style="margin:10px 0 8px"><input type="search" id="q" placeholder="名前で探す" value="${esc(q)}" autocomplete="off" enterkeyhint="search"><div class="mini">${[['all','全員'],['in','参加'],['wait','待ち'],['out','休み']].map(([k,t])=>`<button data-f="${k}" class="${filt===k?'on':''}">${t}</button>`).join('')}</div></div>
   <p class="hint">タップで参加⇄休み。「⋯」で到着待ち・早退・今日の試合ペースを変更。▲＝試合多め、▽＝少なめ。</p>
-  <div class="cards" id="cards">${cardsHtml()}</div>
+  <div class="cards" id="cards">${cardsHtml()}</div></div>
+  <button class="btn pri gobar" id="toGame">試合画面へ（参加 ${cnt.in}人）→</button>`;
+}
+function rGame(){
+  const tr=todayR(),W=weights(),pc=plays(),act=activeIds();
+  const waits=S.members.filter(m=>stOf(m.id)==='wait'),left=S.members.filter(m=>stOf(m.id)==='left');
+  let extra='';
+  if(S.mode==='team'){const r=act.filter(id=>L.team[id]==='r').length,b=act.filter(id=>L.team[id]==='b').length;
+    extra=`<div class="mx">${Object.keys(L.team).length?`<span><em class="tr">赤</em>${r}人 <em class="tb">青</em>${b}人</span>`:'<span>最初のペア決めで赤・青に分けます</span>'}<button class="chip" id="reTeam">チームを組み直す</button></div>`}
+  if(S.mode==='fixed')extra=`<div class="mx"><span>${L.fixed.length?`固定ペア ${L.fixed.length}組${L.fixed.some(u=>u.length===3)?'（1組は3人で交代）':''}`:'最初のペア決めでペアを作ります'}</span><button class="chip" id="rePair">ペアを組み直す</button></div>`;
+  let h=`<div class="panel"><div class="ph"><h2>今日の参加者 ${act.length}人</h2><span class="cnt">数字＝今日の試合数</span></div>
+  ${waits.length?`<div class="waitbox"><b>⏳ 到着待ち</b>${waits.map(m=>`<button class="chip arr" data-arr="${esc(m.id)}">${esc(m.name)} <span>到着✓</span></button>`).join('')}</div>`:''}
+  <div class="pchips">${act.map(id=>{const p=paceOf(id);return `<button class="pchip g-${gOf(id)||'n'}${tcls(id)}" data-sh="${esc(id)}">${p==='more'?'<i class="pm up">▲</i>':p==='less'?'<i class="pm dn">▽</i>':''}${esc(nm(id))}<b>${pc[id]||0}</b></button>`}).join('')||'<div class="empty">参加者がいません。出欠タブで選んでください。</div>'}</div>
+  <div class="row"><button class="chip" id="addP">＋ 参加者を追加</button>${left.length?`<span class="cnt">早退：${left.map(m=>esc(m.name)).join('、')}</span>`:''}</div>
+  <p class="hint">名前を押すと、早退・今日の試合ペースを変更できます。</p></div>
+  <div class="panel"><h2>組み合わせの設定</h2>
   <div class="modes" role="group" aria-label="対戦モード">${MODES.map(([k,t,s])=>`<button data-mode="${k}" class="${S.mode===k?'on':''}">${t}<small>${s}</small></button>`).join('')}</div>
   ${extra}
   <div class="opt"><span>男女</span><div class="mini">${[['off','気にしない'],['balance','偏りを避ける'],['mixed','ミックス優先']].map(([k,t])=>`<button data-gm="${k}" class="${S.gmode===k?'on':''}">${t}</button>`).join('')}</div></div>
@@ -460,7 +483,7 @@ function rToday(){
     <button class="btn pri" id="announce" style="width:100%;margin-top:12px">📣 第${tr.length}試合を発表する</button>
     <button class="btn ghost" id="undo">${armed==='undo'?'もう一度押すと、今の案を捨てて戻します':`↶ 第${tr.length}試合の確定を取り消して調整し直す`}</button></div>`;
   }
-  $('#v-today').innerHTML=h;
+  $('#v-game').innerHTML=h;
 }
 function rMembers(){
   $('#v-members').innerHTML=`<div class="panel"><h2>メンバー（${S.members.length}人）</h2>
@@ -508,8 +531,19 @@ function rHist(){
   <div class="row"><select id="lk" aria-label="メンバーを選ぶ"><option value="">メンバーを選ぶ</option>${S.members.map(m=>`<option value="${esc(m.id)}"${lookup===m.id?' selected':''}>${esc(m.name)}</option>`).join('')}</select></div>${stat}</div>
   <div class="panel"><h2>これまでの記録</h2>${dates.map(d=>{const rs=S.history.filter(h=>h.date===d);return `<h3 class="dh">${fmt(d)}${d===today?'（今日）':''}</h3><div class="list">${rs.map((r,i)=>roundHtml(r,i,false)+`<div style="text-align:right;padding:0 10px 2px"><button class="del" data-dh="${esc(r.id)}">${armed==='h'+r.id?'もう一度で削除':'この試合を削除'}</button></div>`).join('')}</div>`}).join('')||'<div class="empty">まだ記録がありません</div>'}</div>`;
 }
+function addList(){
+  const ql=(addQ||'').trim();
+  const list=S.members.filter(m=>stOf(m.id)!=='in'&&(!ql||m.name.includes(ql)));
+  return list.map(m=>`<button class="chip addin" data-addin="${esc(m.id)}">${esc(m.name)} <span>${ST[stOf(m.id)]}</span></button>`).join('')||'<div class="empty">追加できる人がいません</div>';
+}
 function rSheet(){
-  const el=$('#sheet');if(!sheetId||!mem(sheetId)){el.hidden=true;el.innerHTML='';return}
+  const el=$('#sheet');
+  if(sheetId==='__add'){el.innerHTML=`<div class="sheet" role="dialog" aria-label="参加者を追加"><div class="sh-h"><b>参加者を追加</b></div>
+    <p class="hint">押した人がすぐ参加になります。途中参加の人も、来た時点から公平に回ります。</p>
+    <input type="search" id="aq" placeholder="名前で探す" value="${esc(addQ)}" autocomplete="off" style="width:100%">
+    <div class="addlist" id="addlist">${addList()}</div>
+    <button class="btn pri" id="shClose" style="width:100%">閉じる</button></div>`;el.hidden=false;return}
+  if(!sheetId||!mem(sheetId)){el.hidden=true;el.innerHTML='';return}
   const m=mem(sheetId),s=stOf(sheetId),p=paceOf(sheetId),pc=plays()[sheetId]||0;
   el.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(m.name)}の設定"><div class="sh-h"><b>${esc(m.name)}</b>${lvChip(m.lv)}<span class="cnt">今日 ${pc}試合</span></div>
   <div class="lbl">今日の状態</div><div class="g4">${Object.entries(ST).map(([k,t])=>`<button data-ss="${k}" class="${s===k?'on':''}">${t}</button>`).join('')}</div>
@@ -546,8 +580,8 @@ function spin(){
 }
 function render(){
   $('#hd').textContent=`${fmt(today)}・${S.members.length}人`;
-  rToday();rMembers();rNg();rHist();rSheet();
-  for(const v of ['today','members','ng','hist'])$('#v-'+v).hidden=v!==view;
+  rAtt();rGame();rMembers();rNg();rHist();rSheet();
+  for(const v of ['att','game','members','ng','hist'])$('#v-'+v).hidden=v!==view;
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
 }
 function arm(k){if(armed!==k){armed=k;render();return false}armed='';return true}
@@ -560,6 +594,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.mode){S.mode=t.dataset.mode;L.draft=null;saveLocal();render();return}
   if(t.dataset.ab){const id=t.dataset.ab;setSt(id,stOf(id)==='in'?'off':'in');render();return}
   if(t.dataset.arr){setSt(t.dataset.arr,'in');render();toast(`${sn(t.dataset.arr)}さんが到着しました`);return}
+  if(t.dataset.addin){setSt(t.dataset.addin,'in');render();toast(`${sn(t.dataset.addin)}さんを参加にしました`);return}
   if(t.dataset.sh){sheetId=t.dataset.sh;rSheet();return}
   if(t.dataset.ss){setSt(sheetId,t.dataset.ss);render();return}
   if(t.dataset.sp){const m=mem(sheetId);if(t.dataset.sp===m.pace)delete L.pace[sheetId];else L.pace[sheetId]=t.dataset.sp;L.draft=null;saveLocal();render();return}
@@ -582,6 +617,8 @@ document.addEventListener('click',e=>{
     case 'reTeam':L.team={};L.draft=null;saveLocal();render();toast('次のペア決めでチームを組み直します');break;
     case 'rePair':L.fixed=[];L.draft=null;saveLocal();render();toast('次のペア決めでペアを組み直します');break;
     case 'shClose':sheetId=null;rSheet();break;
+    case 'toGame':view='game';render();scrollTo(0,0);break;
+    case 'addP':sheetId='__add';addQ='';rSheet();setTimeout(()=>$('#aq')&&$('#aq').focus(),50);break;
     case 'cancel':L.draft=null;sel=null;saveLocal();render();break;
     case 'ok':S.history.push({id:'h'+Date.now(),date:today,mode:L.draft.mode||S.mode,courts:L.draft.courts,rest:L.draft.rest});L.draft=null;sel=null;armed='';save();render();openStage(true);break;
     case 'undo':{if(L.draft&&!arm('undo'))return;armed='';
@@ -630,8 +667,9 @@ document.addEventListener('change',e=>{
   if(t.dataset.g!==undefined)m.g=t.value;else if(t.dataset.p!==undefined)m.pace=t.value;else if(t.dataset.lv!==undefined)m.lv=+t.value;
   L.draft=null;save();render();
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#cards').innerHTML=cardsHtml()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#cards').innerHTML=cardsHtml()}if(e.target.id==='aq'){addQ=e.target.value;$('#addlist').innerHTML=addList()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheetId){sheetId=null;rSheet()}else if(stage){$('#stClose')&&$('#stClose').click()}}});
+view=(todayR().length||L.draft)?'game':'att';
 saveLocal();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
