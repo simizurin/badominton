@@ -1,5 +1,5 @@
 // アプリを更新したら VERSION の数字を上げてください
-const VERSION = 'pair-v5';
+const VERSION = 'pair-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './fredoka.ttf'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
